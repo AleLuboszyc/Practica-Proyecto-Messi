@@ -1,0 +1,32 @@
+.login-form {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 40px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.login-form h2 {
+    color: var(--color-light);
+    margin-bottom: 20px;
+}
+
+.login-form p {
+    margin-bottom: 25px;
+    color: #ccc;
+}
+
+.login-buttons button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    font-size: 0.9em;
+    width: 100%; 
+}
+
+@media (min-width: 600px) {
+    .login-buttons button {
+        width: auto;
+    }
+}
