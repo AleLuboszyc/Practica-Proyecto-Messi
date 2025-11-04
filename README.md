@@ -1,16 +1,54 @@
-# React + Vite
+# React + Vite Generación de proyecto formato CRUD con Dataset en csv.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+⚽ Documentación del Proyecto: Dashboard de Goles de Messi
+Este documento detalla la configuración, estructura y funcionalidades implementadas en el frontend del proyecto, desarrollado con React y Vite.
+Configuración Inicial y Entorno
+Pre-requisitos
+Antes de iniciar, es crucial que el entorno de desarrollo cuente con:
+Node.js v24.11.0
+React Vite.
 
-Currently, two official plugins are available:
+Creación del Proyecto
+En consolta cmd o git bash en consola o vs code:
+npm create vite@latest
+Seleccionar: [nombre-del-proyecto]
+React 
+JavaScript
+cd nombre-del-proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Una vez instalado ejecutar:
+npm install
 
-## React Compiler
+Correr el proyecto con el comando.
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Dependencias Clave
+Se instalaron las siguientes librerías para habilitar la navegación, el manejo de datos y la generación de IDs:
+react-router-dom	
+npm install react-router-dom  Manejo de Rutas 
 
-## Expanding the ESLint configuration
+Papaparse	(/, /login, /admin-crud) 
+npm install papaparse	Lectura y parseo del archivo CSV estático (dataset_messi.csv).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+uuid	npm install uuid	Generación de IDs únicos para las funciones CRUD.
+
+Funcionalidades Avanzadas
+Carga del Dataset (GoalsContext)
+Se importa el archivo CSV usando la sintaxis de Asset URL de Vite.
+La librería papaparse parsea el CSV en el GoalsContext, convirtiéndolo en un Array de Objetos JavaScript (goals), listo para ser consumido por cualquier componente mediante el hook useGoals().
+
+Autenticación y Permisos (AuthContext)
+AuthContext.jsx define los roles (SUPER_ADMIN, OPERATOR) y el estado del usuario.
+ProtectedRoute.jsx verifica el rol del usuario antes de permitir el acceso a rutas sensibles. 
+Si el usuario no cumple los requisitos, es redirigido a /login.
+
+Implementación CRUD (Crear, Leer, Actualizar, Eliminar)
+Las funciones CRUD se implementaron en el GoalsContext y manipulan el estado (goals) en la memoria de React.
+Crear/Actualizar: El componente GoalForm.jsx es un modal que reutiliza las funciones addGoal y updateGoal del contexto.
+Eliminar: El botón en CrudAdminPage llama a la función deleteGoal(id).
+
+Restricción de Permisos
+La restricción de seguridad clave se implementó en CrudAdminPage.jsx y App.jsx:
+Acceso a la Página: La ruta /admin-crud solo permite el acceso a SUPER_ADMIN (definido en App.jsx en el <ProtectedRoute>).
+Botón de Eliminación (Diferenciación de Rol): Dentro de CrudAdminPage.jsx, el botón Eliminar está condicionado al rol del usuario logueado.
+Resultado: El Operador puede editar, pero el botón de Eliminar no se renderiza. El Super Admin tiene control total.
